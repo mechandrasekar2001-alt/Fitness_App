@@ -1,0 +1,95 @@
+<!-- templates/goals.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goals - Fitness Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-heartbeat"></i>
+                <span>Fitness Status Tracker</span>
+            </div>
+            <div class="nav-links">
+                <a href="/" class="nav-link"><i class="fas fa-chalkboard-user"></i> Dashboard</a>
+                <a href="/daily" class="nav-link"><i class="fas fa-pen-to-square"></i> Daily Entry</a>
+                <a href="/analytics" class="nav-link"><i class="fas fa-chart-line"></i> Analytics</a>
+                <a href="/goals" class="nav-link active"><i class="fas fa-bullseye"></i> Goals</a>
+            </div>
+            <div class="theme-toggle">
+                <i class="fas fa-moon"></i>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h1>Set Your Fitness Goals</h1>
+                <p>Define your targets and track progress</p>
+            </div>
+
+            <div class="goals-container">
+                <div class="goals-card">
+                    <h3><i class="fas fa-fire"></i> Daily Calories Goal</h3>
+                    <div class="goal-input">
+                        <input type="number" id="caloriesGoal" step="50" placeholder="2000">
+                        <span>kcal</span>
+                    </div>
+                    <div class="progress-preview">
+                        <div class="progress-bar"><div class="progress-fill" id="previewCalories"></div></div>
+                        <span id="caloriesPreviewText">0%</span>
+                    </div>
+                </div>
+
+                <div class="goals-card">
+                    <h3><i class="fas fa-drumstick-bite"></i> Protein Goal</h3>
+                    <div class="goal-input">
+                        <input type="number" id="proteinGoal" step="10" placeholder="150">
+                        <span>g</span>
+                    </div>
+                    <div class="progress-preview">
+                        <div class="progress-bar"><div class="progress-fill" id="previewProtein"></div></div>
+                        <span id="proteinPreviewText">0%</span>
+                    </div>
+                </div>
+
+                <div class="goals-card">
+                    <h3><i class="fas fa-shoe-prints"></i> Step Goal</h3>
+                    <div class="goal-input">
+                        <input type="number" id="stepsGoal" step="1000" placeholder="10000">
+                        <span>steps</span>
+                    </div>
+                    <div class="progress-preview">
+                        <div class="progress-bar"><div class="progress-fill" id="previewSteps"></div></div>
+                        <span id="stepsPreviewText">0%</span>
+                    </div>
+                </div>
+
+                <div class="goals-card">
+                    <h3><i class="fas fa-weight-scale"></i> Weight Goal</h3>
+                    <div class="goal-input">
+                        <input type="number" id="weightGoal" step="1" placeholder="70">
+                        <span>kg</span>
+                    </div>
+                    <div class="progress-preview">
+                        <div class="progress-bar"><div class="progress-fill" id="previewWeight"></div></div>
+                        <span id="weightPreviewText">0%</span>
+                    </div>
+                </div>
+
+                <div class="goals-actions">
+                    <button id="saveGoals" class="btn-primary"><i class="fas fa-save"></i> Save Goals</button>
+                    <div id="goalsMessage" class="message"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/goals.js') }}"></script>
+</body>
+</html>

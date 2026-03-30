@@ -1,0 +1,82 @@
+<!-- templates/daily_entry.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Entry - Fitness Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-heartbeat"></i>
+                <span>Fitness Status Tracker</span>
+            </div>
+            <div class="nav-links">
+                <a href="/" class="nav-link"><i class="fas fa-chalkboard-user"></i> Dashboard</a>
+                <a href="/daily" class="nav-link active"><i class="fas fa-pen-to-square"></i> Daily Entry</a>
+                <a href="/analytics" class="nav-link"><i class="fas fa-chart-line"></i> Analytics</a>
+                <a href="/goals" class="nav-link"><i class="fas fa-bullseye"></i> Goals</a>
+            </div>
+            <div class="theme-toggle">
+                <i class="fas fa-moon"></i>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h1>Daily Data Entry</h1>
+                <p>Log your fitness metrics for today</p>
+            </div>
+
+            <div class="form-container">
+                <form id="dailyEntryForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-calendar"></i> Date</label>
+                            <input type="date" id="date" name="date" required>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Nutrition <i class="fas fa-apple-alt"></i></h3>
+                        <div class="form-row">
+                            <div class="form-group"><label>Calories (kcal)</label><input type="number" id="calories" step="1" placeholder="0"></div>
+                            <div class="form-group"><label>Protein (g)</label><input type="number" id="protein" step="1" placeholder="0"></div>
+                            <div class="form-group"><label>Carbs (g)</label><input type="number" id="carbs" step="1" placeholder="0"></div>
+                            <div class="form-group"><label>Fat (g)</label><input type="number" id="fat" step="1" placeholder="0"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Activity & Health <i class="fas fa-running"></i></h3>
+                        <div class="form-row">
+                            <div class="form-group"><label>Water (ml)</label><input type="number" id="water" step="100" placeholder="0"></div>
+                            <div class="form-group"><label>Steps</label><input type="number" id="steps" step="100" placeholder="0"></div>
+                            <div class="form-group"><label>Screen Time (hours)</label><input type="number" id="screen_time" step="0.5" placeholder="0"></div>
+                            <div class="form-group"><label>Reading Time (hours)</label><input type="number" id="reading_time" step="0.5" placeholder="0"></div>
+                            <div class="form-group"><label>Sleep (hours)</label><input type="number" id="sleep" step="0.5" placeholder="0"></div>
+                            <div class="form-group"><label>Weight (kg)</label><input type="number" id="weight" step="0.1" placeholder="0"></div>
+                        </div>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" id="workout_done"> Workout Completed Today</label>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Save Entry</button>
+                        <button type="reset" class="btn-secondary"><i class="fas fa-undo"></i> Reset</button>
+                    </div>
+                </form>
+                <div id="formMessage" class="message"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/daily.js') }}"></script>
+</body>
+</html>

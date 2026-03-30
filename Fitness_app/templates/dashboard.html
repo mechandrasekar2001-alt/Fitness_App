@@ -1,0 +1,103 @@
+<!-- templates/dashboard.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Fitness Status Tracker - Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-heartbeat"></i>
+                <span>Fitness Status Tracker</span>
+            </div>
+            <div class="nav-links">
+                <a href="/" class="nav-link active"><i class="fas fa-chalkboard-user"></i> Dashboard</a>
+                <a href="/daily" class="nav-link"><i class="fas fa-pen-to-square"></i> Daily Entry</a>
+                <a href="/analytics" class="nav-link"><i class="fas fa-chart-line"></i> Analytics</a>
+                <a href="/goals" class="nav-link"><i class="fas fa-bullseye"></i> Goals</a>
+            </div>
+            <div class="theme-toggle">
+                <i class="fas fa-moon"></i>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <div class="dashboard-header">
+                <h1>Welcome Back, Athlete!</h1>
+                <p>Track your progress and stay consistent</p>
+            </div>
+
+            <div class="cards-grid">
+                <!-- First Card: Today's Health Stats -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-chart-simple"></i> Today's Health Stats</h2>
+                        <span class="date-badge" id="todayDate"></span>
+                    </div>
+                    <div class="stats-grid" id="healthStats">
+                        <div class="stat-item"><span>🔥 Calories</span><strong id="statCalories">0</strong><small>/ <span id="goalCalories">0</span></small></div>
+                        <div class="stat-item"><span>🥩 Protein</span><strong id="statProtein">0</strong><small>g / <span id="goalProtein">0</span>g</small></div>
+                        <div class="stat-item"><span>🍚 Carbs</span><strong id="statCarbs">0</strong><small>g</small></div>
+                        <div class="stat-item"><span>🥑 Fat</span><strong id="statFat">0</strong><small>g</small></div>
+                        <div class="stat-item"><span>💧 Water</span><strong id="statWater">0</strong><small>ml</small></div>
+                        <div class="stat-item"><span>👣 Steps</span><strong id="statSteps">0</strong><small>/ <span id="goalSteps">0</span></small></div>
+                        <div class="stat-item"><span>📱 Screen Time</span><strong id="statScreenTime">0</strong><small>h</small></div>
+                        <div class="stat-item"><span>📚 Reading</span><strong id="statReadingTime">0</strong><small>h</small></div>
+                        <div class="stat-item"><span>😴 Sleep</span><strong id="statSleep">0</strong><small>h</small></div>
+                    </div>
+                    <div class="checkbox-status">
+                        <div class="status-item"><input type="checkbox" id="workoutCheck" disabled> <label>Workout completed ✅</label></div>
+                        <div class="status-item"><input type="checkbox" id="dietCheck" disabled> <label>Diet followed ✅</label></div>
+                        <div class="status-item"><input type="checkbox" id="waterCheck" disabled> <label>Water goal completed ✅</label></div>
+                    </div>
+                </div>
+
+                <!-- Second Card: Daily Habit Summary -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-calendar-check"></i> Daily Habit Summary</h2>
+                    </div>
+                    <div class="habits-list">
+                        <div class="habit-item"><span><i class="fas fa-dumbbell"></i> Gym completed</span> <span id="habitGym" class="badge">No</span></div>
+                        <div class="habit-item"><span><i class="fas fa-utensils"></i> Meals completed</span> <span id="habitMeals" class="badge">No</span></div>
+                        <div class="habit-item"><span><i class="fas fa-shoe-prints"></i> Steps target reached</span> <span id="habitSteps" class="badge">No</span></div>
+                        <div class="habit-item"><span><i class="fas fa-mobile-alt"></i> Screen time under control</span> <span id="habitScreen" class="badge">No</span></div>
+                    </div>
+                    <div class="habit-score">
+                        <span>Habit Score</span>
+                        <div class="progress-circle" id="habitScoreCircle">
+                            <span id="habitScoreValue">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Third Card: Weekly Graphs -->
+                <div class="dashboard-card wide-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-chart-line"></i> Weekly Progress</h2>
+                        <div class="chart-tabs">
+                            <button class="chart-tab active" data-chart="calories">Calories</button>
+                            <button class="chart-tab" data-chart="weight">Weight</button>
+                            <button class="chart-tab" data-chart="protein">Protein</button>
+                            <button class="chart-tab" data-chart="consistency">Consistency</button>
+                            <button class="chart-tab" data-chart="steps">Steps</button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="weeklyChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
